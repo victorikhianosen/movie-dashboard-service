@@ -11,8 +11,8 @@ services:
 
     environment:
       NODE_ENV: production
-      BACKEND_API_URL: "http://77.216.164.109:5000"
-      BACKEND_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
+      NEXT_PUBLIC_BACKEND_API_URL: "http://77.216.164.109:5000"
+      NEXT_PUBLIC_BACKEND_API_KEY: ${NEXT_PUBLIC_BACKEND_API_URL:?NEXT_PUBLIC_BACKEND_API_URL is required}
 
     ports:
       - "3001:3001"
