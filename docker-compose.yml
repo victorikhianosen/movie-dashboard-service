@@ -5,20 +5,14 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        NEXT_PUBLIC_BACKEND_API_URL: http://backend:5000
-        NEXT_PUBLIC_BACKEND_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
+        NEXT_PUBLIC_BACKEND_API_URL: "http://77.216.164.109:5000"
+
     restart: unless-stopped
+
     environment:
-      NEXT_PUBLIC_BACKEND_API_URL: http://backend:5000
-      NEXT_PUBLIC_BACKEND_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
+      NODE_ENV: production
+      BACKEND_API_URL: "http://77.216.164.109:5000"
+      BACKEND_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
+
     ports:
       - "3001:3001"
-    networks:
-      - movie-downloader-net
-
-# Deploy MovieDownloader's stack first -- it creates this network and the "backend"
-# service this frontend talks to by name.
-networks:
-  movie-downloader-net:
-    name: movie-downloader-net
-    external: true
