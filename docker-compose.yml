@@ -12,7 +12,7 @@ services:
       NEXT_PUBLIC_BACKEND_API_URL: http://backend:5000
       NEXT_PUBLIC_BACKEND_API_KEY: ${BACKEND_API_KEY:?BACKEND_API_KEY is required}
     ports:
-      - "3001:3000"
+      - "3001:3001"
     networks:
       - movie-downloader-net
 
