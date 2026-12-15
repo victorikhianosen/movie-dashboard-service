@@ -6,13 +6,14 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_BACKEND_API_URL: "http://77.216.164.109:5000"
+        NEXT_PUBLIC_BACKEND_API_KEY: "df43aab815252aae751d02ffbf4f2a5d9096d08847b2bd13aae0332834fe0e03"
 
     restart: unless-stopped
 
     environment:
       NODE_ENV: production
       NEXT_PUBLIC_BACKEND_API_URL: "http://77.216.164.109:5000"
-      NEXT_PUBLIC_BACKEND_API_KEY: ${NEXT_PUBLIC_BACKEND_API_URL:?NEXT_PUBLIC_BACKEND_API_URL is required}
+      NEXT_PUBLIC_BACKEND_API_KEY: "df43aab815252aae751d02ffbf4f2a5d9096d08847b2bd13aae0332834fe0e03"
 
     ports:
       - "3001:3001"
